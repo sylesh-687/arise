@@ -12,7 +12,7 @@ Explain what you deliberately left out.
 
 ## Answer
 
-The policy is in `task04/ci-policy.json`. 
+The policy is in `task04/ci.json`. 
 
 
 ### What is allowed, and why
