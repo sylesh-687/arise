@@ -455,3 +455,25 @@ state_bucket = "statefiles"
 
 <img width="1909" height="1037" alt="image" src="https://github.com/user-attachments/assets/0b8ca320-9d35-4924-8e62-d97fb9622f30" />
 
+--- 
+
+**Today (local state):** each engineer has their own `terraform.tfstate` on
+their own laptop, and nothing is shared or locked between them. If two people
+run `terraform apply` at the same time, each plans against their own copy and
+neither sees the other's changes. Both may create the same 5 instances
+(duplicates, plus errors on unique names such as key pairs), or both change
+the same resources and end up with conflicting state files. Whichever copy is
+kept last overwrites the other's record, leaving resources that exist in AWS
+but are no longer tracked by Terraform.
+
+**With the S3 + DynamoDB backend:**
+- **One shared state:** the state lives in a single S3 object
+  (`task01/terraform.tfstate`), so everyone plans against the same, current
+  state and nobody creates duplicates.
+- **Locking:** before any plan or apply, Terraform writes a lock item to the
+  DynamoDB table (`LockID` key). The write only succeeds if no lock exists, so
+  the second person's run stops with `Error acquiring the state lock` and is
+  shown who holds the lock and since when. The lock is released when the first
+  run finishes.
+- **Recovery:** S3 versioning keeps every earlier version of the state, so a
+  bad write can be rolled back.
