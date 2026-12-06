@@ -1,3 +1,7 @@
+```
+cd devops-assignment/tasks02
+
+```
 <img width="1107" height="423" alt="image" src="https://github.com/user-attachments/assets/3937b59a-2f56-4f95-8eac-dea98276dccb" />
 
 ```
