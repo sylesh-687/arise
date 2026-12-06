@@ -1,4 +1,4 @@
-# arise
+# task01
 
 <img width="1129" height="324" alt="image" src="https://github.com/user-attachments/assets/83eed524-2dc6-4caa-a4e8-a44b99d9e08b" />
 
