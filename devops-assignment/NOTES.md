@@ -7,8 +7,8 @@ file containing the question and the answer.
 |---|---|---|---|
 | 1 | Multi-instance EC2 provisioning | [`modules/aws-instance/`](modules/aws-instance/), [`task01/`](task01/) | [task01.md](task01.md) |
 | 2 | Remote state & locking (S3 + DynamoDB) | [`task02/`](task02/), [`task01/`](task01/) backend | [task02.md](task02.md) |
-| 3 | Multi-account IAM & cross-account access | [`task03/`](task03/) | [task03.md](task03.md) |
-| 4 | Least-privilege policy for `ci` | [`task04/`](task04/) | [task04.md](task04.md) |
-| 5 | Find and fix the roleB → roleC bug | [`task05/`](task05/) | [task05.md](task05.md) |
+| 3 | Multi-account IAM & cross-account access | - | [task03.md](task03.md) |
+| 4 | Least-privilege policy for `ci` | - | [task04.md](task04.md) |
+| 5 | Find and fix the roleB → roleC bug | - | [task05.md](task05.md) |
 
  
